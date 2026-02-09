@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22  font-size=%2290%22>📚</text></svg>">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>LIBRARY</h1>
+        </div>
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" type="button" data-tab="books">Books</button>
+            <button class="nav-tab" type="button" data-tab="visitors">Visitors</button>
+            <button class="nav-tab" type="button" data-tab="cards">Cards</button>
+            <button class="nav-tab" type="button" data-tab="statistics">Statistics</button>
+        </div>
+        <!-- Content Area -->
+        <div class="content">
+            <!-- BOOKS SECTION -->
+            <div id="books-section" class="section active">
+                <div class="section-header">
+                    <h2 class="section-title">ALL BOOKS:</h2>
+                    <button class="btn btn-primary" type="button" id="new-book-btn">New book</button>
+                </div>
+                <div class="controls">
+                    <div class="sort-controls">
+                        <span>Sort by:</span>
+                        <select id="book-sort-select">
+                            <option value="id">ID</option>
+                            <option value="name">Name</option>
+                            <option value="author">Author</option>
+                            <option value="copies">Copies</option>
+                        </select>
+                        <button class="btn btn-primary" type="button" id="book-sort-btn">Sort</button>
+                    </div>
+                    <div class="search-controls">
+                        <span>Search:</span>
+                        <input type="text" id="book-search" placeholder="Search books...">
+                        <button class="btn btn-primary" type="button" id="book-search-btn">Search</button>
+                    </div>
+                </div>
+                <table id="books-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Author</th>
+                            <th>Year</th>
+                            <th>Publisher</th>
+                            <th>Pages</th>
+                            <th>Copies</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Books will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- VISITORS SECTION -->
+            <div id="visitors-section" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">ALL VISITORS:</h2>
+                    <button class="btn btn-primary" type="button" id="new-visitor-btn">New visitor</button>
+                </div>
+                <div class="controls">
+                    <div class="sort-controls">
+                        <span>Sort by:</span>
+                        <select id="visitor-sort-select">
+                            <option value="id">ID</option>
+                            <option value="name">Name</option>
+                        </select>
+                        <button class="btn btn-primary" type="button" id="visitor-sort-btn">Sort</button>
+                    </div>
+                    <div class="search-controls">
+                        <span>Search:</span>
+                        <input type="text" id="visitor-search" placeholder="Search visitors...">
+                        <button class="btn btn-primary" type="button" id="visitor-search-btn">Search</button>
+                    </div>
+                </div>
+                <table id="visitors-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Edit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Visitors will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- CARDS SECTION -->
+            <div id="cards-section" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">ALL CARDS:</h2>
+                    <button class="btn btn-primary" type="button" id="new-card-btn">New card</button>
+                </div>
+                <div class="controls">
+                    <div class="sort-controls">
+                        <span>Sort by:</span>
+                        <select id="card-sort-select">
+                            <option value="id">ID</option>
+                            <option value="returnDate">Return date</option>
+                        </select>
+                        <button class="btn btn-primary" type="button" id="card-sort-btn">Sort</button>
+                    </div>
+                    <div class="search-controls">
+                        <span>Search:</span>
+                        <input type="text" id="card-search" placeholder="Search cards...">
+                        <button class="btn btn-primary" type="button" id="card-search-btn">Search</button>
+                    </div>
+                </div>
+                <table id="cards-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Visitor</th>
+                            <th>Book</th>
+                            <th>Borrow Date</th>
+                            <th>Return Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Cards will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- STATISTICS SECTION -->
+            <div id="statistics-section" class="section">
+                <div class="statistics-container">
+                    <div class="stat-group">
+                        <h2 class="section-title">Top 5 Most Popular Books:</h2>
+                        <table id="top-books-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Book Name</th>
+                                    <th>Author</th>
+                                    <th>Times Borrowed</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Top books will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="stat-group">
+                        <h2 class="section-title">Top 5 Most Active Visitors:</h2>
+                        <table id="top-visitors-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Visitor Name</th>
+                                    <th>Phone</th>
+                                    <th>Books Borrowed</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Top visitors will be inserted here-->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL FOR BOOKS -->
+    <div id="book-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="book-modal-title">New book:</h3>
+                <button class="close-btn" type="button" id="book-modal-close">&times;</button>
+            </div>
+            <form id="book-form">
+                <div class="form-group">
+                    <label for="book-name">Book name:</label>
+                    <input type="text" id="book-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-author">Author:</label>
+                    <input type="text" id="book-author" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-year">Year:</label>
+                    <input type="number" id="book-year" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-publisher">Publisher:</label>
+                    <input type="text" id="book-publisher" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-pages">Pages:</label>
+                    <input type="number" id="book-pages" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-copies">Copies:</label>
+                    <input type="number" id="book-copies" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save</button>
+            </form>
+        </div>
+    </div>
+    <!-- MODAL FOR VISITORS -->
+    <div id="visitor-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="visitor-modal-title">New visitor:</h3>
+                <button class="close-btn" type="button" id="visitor-modal-close">&times;</button>
+            </div>
+            <form id="visitor-form">
+                <div class="form-group">
+                    <label for="visitor-name">Full name:</label>
+                    <input type="text" id="visitor-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="visitor-phone">Phone number:</label>
+                    <input type="text" id="visitor-phone" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save</button>
+            </form>
+        </div>
+    </div>
+    <!-- MODAL FOR CARDS -->
+    <div id="card-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New card:</h3>
+                <button class="close-btn" type="button" id="card-modal-close">&times;</button>
+            </div>
+            <form id="card-form">
+                <div class="form-group">
+                    <label for="card-visitor">Visitor:</label>
+                    <select id="card-visitor" required>
+                        <option value="">Select visitor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="card-book">Book:</label>
+                    <select id="card-book" required>
+                        <option value="">Select book</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="data/storage.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/visitors.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/statistics.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
